@@ -1,6 +1,6 @@
 # SAM- Your Digital Best Friend
 
-An intelligent iMessage assistant that acts as your ride-or-die friend, going beyond traditional AI assistants to provide human-like companionship and practical help through your iPhone's Messages app.
+An intelligent iMessage assistant that acts as your ride-or-die friend, going beyond traditional AI assistants to provide human-like companionship and practical help through your iPhone's Messages app. It's still under development and nedds lot of work, memory needs to be added and web search protocol is still shit and needs work, please feel free to contibute  :)
 
 ## 🌟 Features
 
