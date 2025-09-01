@@ -1,0 +1,33 @@
+{
+  "riddles": [
+    {
+      "question": "What has keys but can't open locks?",
+      "answer": "A piano"
+    },
+    {
+      "question": "What gets wetter the more it dries?",
+      "answer": "A towel"
+    },
+    {
+      "question": "What has a face and two hands but no arms or legs?",
+      "answer": "A clock"
+    }
+  ],
+  "would_you_rather": [
+    "Would you rather fight one horse-sized duck or 100 duck-sized horses?",
+    "Would you rather always have to say everything on your mind or never speak again?",
+    "Would you rather be able to talk to animals or speak all human languages?"
+  ],
+  "truth_or_dare": {
+    "truth": [
+      "What's the most embarrassing thing that's happened to you?",
+      "What's your biggest fear?",
+      "What's something you're proud of that nobody knows about?"
+    ],
+    "dare": [
+      "Send a funny message to the last person you texted",
+      "Do your best impression of someone famous",
+      "Tell me an embarrassing fact about yourself"
+    ]
+  }
+}

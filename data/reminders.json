@@ -1,0 +1,66 @@
+{
+  "abhay.mundhara@gmail.com": [
+    {
+      "id": 1,
+      "user_id": "abhay.mundhara@gmail.com",
+      "message": "drink water",
+      "trigger_time": "2025-08-28T12:22:58.702311",
+      "created_at": "2025-08-29T02:05:47.804815",
+      "completed": true,
+      "active": true,
+      "recurring": false
+    },
+    {
+      "id": 2,
+      "user_id": "abhay.mundhara@gmail.com",
+      "message": "drink water",
+      "trigger_time": "2025-08-28T12:32:19.410980",
+      "created_at": "2025-08-29T02:05:47.804820",
+      "completed": true,
+      "active": true,
+      "recurring": false
+    },
+    {
+      "id": 3,
+      "user_id": "abhay.mundhara@gmail.com",
+      "message": "[task]",
+      "trigger_time": "2025-08-28T12:34:14.379738",
+      "created_at": "2025-08-29T02:05:47.804823",
+      "completed": true,
+      "active": true,
+      "recurring": false
+    },
+    {
+      "id": 4,
+      "user_id": "abhay.mundhara@gmail.com",
+      "message": "drink water",
+      "trigger_time": "2025-08-28T16:45:51.634016",
+      "created_at": "2025-08-29T02:05:47.804824",
+      "completed": true,
+      "active": true,
+      "recurring": false
+    },
+    {
+      "id": 5,
+      "user_id": "abhay.mundhara@gmail.com",
+      "message": "drink water",
+      "trigger_time": "2025-08-28T18:08:13.035405",
+      "created_at": "2025-08-29T02:05:47.804825",
+      "completed": true,
+      "active": true,
+      "recurring": false
+    }
+  ],
+  "+16463357685": [
+    {
+      "id": 1,
+      "user_id": "+16463357685",
+      "message": "tackle it",
+      "trigger_time": "2025-08-28T20:07:50.011097",
+      "created_at": "2025-08-29T02:05:47.804826",
+      "completed": true,
+      "active": true,
+      "recurring": false
+    }
+  ]
+}
