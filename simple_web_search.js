@@ -1,4 +1,4 @@
-// simple_web_search.js
+
 const axios = require('axios');
 const cheerio = require('cheerio');
 
@@ -18,7 +18,7 @@ async function performSearch(query, limit = 3) {
 
       const titleElement = $(element).find('h3');
       const linkElement = $(element).find('a');
-      const snippetElement = $(element).find('.VwiC3b'); // This class might change
+      const snippetElement = $(element).find('.VwiC3b'); 
 
       if (titleElement.length && linkElement.length) {
         const title = titleElement.text().trim();
@@ -38,7 +38,7 @@ async function performSearch(query, limit = 3) {
   }
 }
 
-// Get query from command line arguments
+
 const query = process.argv[2];
 const limit = process.argv[3] ? parseInt(process.argv[3]) : 3;
 

@@ -1,21 +1,21 @@
-// cdp/server.js
+
 const express = require("express");
 const fs = require("fs");
 const puppeteerExtra = require("puppeteer-extra");
 const stealth = require("puppeteer-extra-plugin-stealth");
 puppeteerExtra.use(stealth());
 
-// TIP: ensure deps installed:
-//   cd cdp
-//   npm i express puppeteer-extra puppeteer-extra-plugin-stealth
-// If Chromium is missing, also: npm i puppeteer
+
+
+
+
 
 const app = express();
 app.use(express.json());
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
-// ---------- utils ----------
+
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
   "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36";
@@ -45,7 +45,7 @@ function expediaHotelSearchURL(city, checkIn, checkOut, adults, children = 0) {
   return u.toString();
 }
 
-// --- Skyscanner flights URL builders ---
+
 function isoToYYMMDD(iso) {
   const [y, m, d] = iso.split("-");
   return `${y.slice(2)}${m}${d}`;
@@ -95,7 +95,7 @@ async function withBrowser(fn, { headful } = {}) {
       "accept-language": "en-US,en;q=0.9",
     });
 
-    // diagnostics
+    
     page.on("console", (msg) => {
       const type = msg.type();
       if (type === "error" || type === "warning") {
@@ -163,7 +163,7 @@ async function autoScroll(page, step = 600, max = 4200) {
   }
 }
 
-// --- text finders (generic, no :has-text, no XPath) ---
+
 async function findButtonByText(page, needle) {
   const lc = needle.toLowerCase();
   const handles = await page.$$("button");
@@ -187,7 +187,7 @@ async function findLinkByText(page, needle) {
   return null;
 }
 
-// ---------- HOTELS providers (Booking-first with Expedia fallback) ----------
+
 async function bookingCheckoutLink(ctx) {
   return await withBrowser(async (page) => {
     const { city, checkIn, checkOut, adults, children } = ctx;
@@ -352,9 +352,9 @@ async function expediaCheckoutLink(ctx) {
   }, ctx);
 }
 
-// ---------- routes ----------
 
-// Hotels (Booking-first with Expedia fallback)
+
+
 app.post("/hotels/checkout", async (req, res) => {
   const {
     city,
@@ -407,7 +407,7 @@ app.post("/hotels/checkout", async (req, res) => {
     .json({ error: "All providers failed", reason: "No results or bot check" });
 });
 
-// Flights (Skyscanner → click first itinerary → capture provider redirect)
+
 app.post("/flights/checkout", async (req, res) => {
   const { origin, destination, depart, ret, adults = 1, headful = false } = req.body || {};
   if (!origin || !destination || !depart || !ret) {
@@ -419,7 +419,7 @@ app.post("/flights/checkout", async (req, res) => {
       const resultsURL = skyscannerResultsURL(origin, destination, depart, ret, adults);
       console.log("[skyscanner] results URL", resultsURL);
 
-      // capture popup/new-tab
+      
       const newPagePromise = new Promise((resolve) => {
         const handler = async (target) => {
           try {
@@ -428,22 +428,22 @@ app.post("/flights/checkout", async (req, res) => {
           } catch {}
         };
         browser.on("targetcreated", handler);
-        // small timeout safety
+        
         setTimeout(() => resolve(null), 20000);
       });
 
       await page.goto(resultsURL, { waitUntil: "domcontentloaded", timeout: 180000 });
       await sleep(1200);
 
-      // Dismiss cookie banners
+      
       await maybeAccept(page, [
         'button[aria-label*="Accept"]',
-        'button:has-text("Accept")', // harmless if unsupported
+        'button:has-text("Accept")', 
         'button[id*="accept"]',
         '[data-testid*="cookie"] button',
       ]);
 
-      // Wait for list (best effort generic selectors)
+      
       const listSelectors = [
         '[data-test-id="offer-listing"]',
         '[data-testid*="itinerary"]',
@@ -459,7 +459,7 @@ app.post("/flights/checkout", async (req, res) => {
 
       await autoScroll(page);
 
-      // Try common CTAs for first itinerary
+      
       let cta =
         (await page.$('button[data-test-id="select-button"]')) ||
         (await findButtonByText(page, "select")) ||
@@ -468,7 +468,7 @@ app.post("/flights/checkout", async (req, res) => {
         (await findLinkByText(page, "select")) ||
         (await findLinkByText(page, "view deal"));
 
-      // Click CTA and wait for either navigation or popup
+      
       if (cta) {
         try {
           await Promise.race([
@@ -479,29 +479,29 @@ app.post("/flights/checkout", async (req, res) => {
               ]);
             })(),
             (async () => {
-              // also try middle-click style open in new tab
+              
               try { await page.evaluate((el) => el.click(), cta); } catch {}
             })(),
           ]);
         } catch {}
       }
 
-      // Prefer new tab if opened
+      
       let checkoutPage = await newPagePromise;
       if (!checkoutPage) {
-        // maybe same tab navigated
+        
         checkoutPage = page;
       } else {
         await checkoutPage.bringToFront();
-        await checkoutPage.waitForLoadState?.("load"); // harmless if not available
+        await checkoutPage.waitForLoadState?.("load"); 
       }
 
-      // Wait a moment for redirects to settle
+      
       await sleep(2000);
       const finalURL = checkoutPage.url();
       console.log("[skyscanner] final provider URL", finalURL);
 
-      // Identify provider from hostname
+      
       let provider = "skyscanner_redirect";
       try {
         const host = new URL(finalURL).hostname;
@@ -515,7 +515,7 @@ app.post("/flights/checkout", async (req, res) => {
       return { provider, checkout_link: finalURL };
     }, { headful });
 
-    // If we somehow failed to get away from results page, still return results link
+    
     if (!out || !out.checkout_link || out.checkout_link.includes("skyscanner.com/transport/flights/")) {
       return res.json({
         provider: "skyscanner",

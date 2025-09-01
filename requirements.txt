@@ -1,7 +1,5 @@
 ollama>=0.1.0
-sqlite3
 requests
 beautifulsoup4
 python-dateutil
-pytz
-timedelta
+dateparser
